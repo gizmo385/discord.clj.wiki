@@ -4,7 +4,7 @@ There are a number of circumstances in which you might want to define custom beh
 
 # A Simple Message Handler Example
 
-Let's breakdown a simplified version of the karma extension supplied with the bot:
+Let's breakdown a simplified version of the [karma extension supplied with the bot](https://github.com/gizmo385/discord.clj/blob/master/src/discord/extensions/karma.clj):
 
 ```Clojure
 (ns discord.extensions.karma
