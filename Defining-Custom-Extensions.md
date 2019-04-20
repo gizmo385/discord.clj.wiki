@@ -37,41 +37,6 @@ These inline extensions are created by using the `open-with-extensions` macro de
 
 The pairs that are supplied to the macro are the name of the command followed by the implementation of the command. Each of these extension functions takes 2 arguments, the DiscordClient associated with the bot and the Message that triggered the extension. While these functions can be as complicated as you want to make them, they're not great for complex extension definitions, defining bots with extensive command sets, or for documenting the features available in your bot. If any of those features seem like they may be of use to you, then you might consider leveraging either of the solutions described below.
 
-# One-off Command Definitions
-
-One off command definitions are great if you have a large number of simple commands that you want your users to be able to run. Below is an example of a bot that includes a handful of these command definitions:
-
-### example.clj:
-```Clojure
-(ns example
-  (:require [discord.bot :as bot]
-            [discord.http :as http])
-  (:gen-class))
-
-(bot/defcommand say [client message]
-  "Tells the bot to echo back the content of your message."
-  (bot/say (:content message)))
-
-(bot/defcommand botsay [client message]
-  "Tells the bot to echo back the content of your message and then deletes the user's original message."
-  (bot/say (:content message))
-  (bot/delete message))
-
-(bot/defcommand working [client message]
-  "Posts the awesome Star Wars \"IT'S WORKING\" gif into the channel."
-  (bot/say "https://giphy.com/gifs/9K2nFglCAQClO"))
-
-(defn -main
-  "Creates a new discord bot and supplies a series of extensions to it."
-  [& args]
-  (bot/with-extensions
-    "TestDiscordBot" "!"
-    :greet  (fn [_ _]
-              (bot/say "HELLO EVERYONE"))
-```
-
-As you can see, we've removed the `say` and `botsay` command definitions to the outside of our `open-with-extensions` call. This cleans up our definitions a little bit and also allows us to add a bit of documentation to our command so that when users check the bot's `!help` menu, they'll be able to get a better idea of what the command does. However, let's say you want to create a command that has a few subcommands that your users can run. For example, an `mod` extension which allows mods to quickly and easily kick, ban, and unban users. For something like that, we'll leverage the larger extension definitions.
-
 # Large Extension Definitions
 
 To use these larger extension definitions, we'll begin first by moving our extensions into a separate file. While this isn't absolutely necessary, it will make things easier when you start adding more and more custom extensions. First, we'll define a `custom-extensions` folder and create a `mod.clj` file.
@@ -129,3 +94,5 @@ Now that we've got our bot up-and-running, let's create our extension:
 ```
 
 Now, when we launch our Discord bot, we'll interact with these extensions in a slightly different fashion. Instead of just calling `!unban` or `!kick`, we'll instead call `!admin unban` and `!admin kick` respectively. This is because the unban, ban, and kick commands are all subcommands of the admin extension. This allows us to large extensions which group common functionality under a single command. For more examples of this, check out the [alias](https://github.com/gizmo385/discord.clj/blob/master/src/discord/extensions/alias.clj) and [block](https://github.com/gizmo385/discord.clj/blob/master/src/discord/extensions/block.clj) extensions shipped with the bot.
+
+In addition to `bot/defextension`, you can also use `bot/defcommand` to define simple commands. There are many examples of usage for `bot/defcommand` in the [general.clj](https://github.com/gizmo385/discord.clj/blob/master/src/discord/extensions/general.clj) extension.
