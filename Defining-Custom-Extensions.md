@@ -22,7 +22,7 @@ Here is an example bot:
 (defn -main
   "Creates a new discord bot and supplies a series of extensions to it."
   [& args]
-  (bot/open-with-extensions
+  (bot/with-extensions
     "TestDiscordBot" "!"
     :say    (fn [client message]
               (bot/say (:content message)))
