@@ -64,7 +64,7 @@ One off command definitions are great if you have a large number of simple comma
 (defn -main
   "Creates a new discord bot and supplies a series of extensions to it."
   [& args]
-  (bot/open-with-extensions
+  (bot/with-extensions
     "TestDiscordBot" "!"
     :greet  (fn [_ _]
               (bot/say "HELLO EVERYONE"))
